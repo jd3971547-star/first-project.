@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fairy Diary — A Magical To-Do List</title>
+  <meta name="description" content="A dreamy pastel fairy-themed to-do list with glassmorphism, sparkles and butterflies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Magical animated background -->
+  <div class="bg-gradient" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true">
+    <div class="moon-crater c1"></div>
+    <div class="moon-crater c2"></div>
+    <div class="moon-crater c3"></div>
+  </div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="fireflies" aria-hidden="true"></div>
+  <div class="petals" aria-hidden="true"></div>
+  <div class="butterflies" aria-hidden="true">
+    <span class="butterfly b1">✦</span>
+    <span class="butterfly b2">✿</span>
+    <span class="butterfly b3">✦</span>
+  </div>
+
+  <main class="app-wrap">
+    <section class="card" aria-label="Fairy To-Do List">
+      <header class="card-header">
+        <h1 class="title">Fairy Diary</h1>
+        <p class="subtitle" id="datetime" aria-live="polite"></p>
+        <p class="quote" id="quote"></p>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats" aria-label="Task statistics">
+        <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">Total</span></div>
+        <div class="stat"><span class="stat-num" id="stat-active">0</span><span class="stat-label">Pending</span></div>
+        <div class="stat"><span class="stat-num" id="stat-completed">0</span><span class="stat-label">Done</span></div>
+      </section>
+
+      <!-- Progress -->
+      <div class="progress-wrap" aria-label="Completion progress">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-text" id="progress-text">0%</span>
+      </div>
+
+      <!-- Add task -->
+      <form class="add-form" id="add-form" autocomplete="off">
+        <label class="sr-only" for="task-input">New task</label>
+        <input id="task-input" class="task-input" type="text" placeholder="Whisper a new wish…" maxlength="160" required />
+        <button class="btn btn-primary" type="submit" aria-label="Add task">
+          <span>Add</span>
+        </button>
+      </form>
+
+      <!-- Search + filters -->
+      <div class="toolbar">
+        <label class="sr-only" for="search-input">Search tasks</label>
+        <input id="search-input" class="search-input" type="search" placeholder="🔍 Search wishes…" />
+        <div class="filters" role="tablist" aria-label="Filter tasks">
+          <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter" data-filter="active" role="tab" aria-selected="false">Active</button>
+          <button class="filter" data-filter="completed" role="tab" aria-selected="false">Done</button>
+        </div>
+      </div>
+
+      <!-- List -->
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+
+      <!-- Empty state -->
+      <div class="empty" id="empty-state" hidden>
+        <div class="empty-art" aria-hidden="true">✨🦋✨</div>
+        <p class="empty-title">No wishes yet</p>
+        <p class="empty-sub">Plant a tiny seed of intention above and watch it bloom.</p>
+      </div>
+
+      <footer class="card-footer">
+        <button class="btn btn-ghost" id="clear-completed" type="button">Clear completed</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
